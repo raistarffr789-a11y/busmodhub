@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>India Bus Mod Hub</title>
+<style>
+:root{--bg:#08090d;--card:#15161c;--muted:#a7a8b2;--orange:#ff7a00;--red:#f12b35}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 20%,#32140f 0,transparent 35%),var(--bg);color:#f6f6f8;font:16px system-ui,Arial}
+header{padding:18px 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #282932;position:sticky;top:0;background:#08090deF;z-index:5}
+.logo{font-weight:900;letter-spacing:1px}.logo span{color:var(--orange)}nav a{color:#ddd;text-decoration:none;margin-left:18px;font-size:14px}
+.hero{padding:65px 5% 42px;max-width:1100px;margin:auto}.tag{color:#ff9b4b;letter-spacing:4px;font-size:12px}.hero h1{font-size:clamp(42px,9vw,82px);line-height:.98;margin:20px 0;letter-spacing:-3px}.hero p{color:#b9bac3;max-width:650px;font-size:19px;line-height:1.6}
+.btn{display:inline-block;background:linear-gradient(90deg,#f22b35,#ff7a00);padding:15px 22px;border:0;border-radius:13px;color:white;font-weight:800;text-decoration:none;cursor:pointer;margin:8px 8px 0 0}.btn.secondary{background:#24252c;border:1px solid #41424b}
+.wrap{max-width:1100px;margin:auto;padding:25px 5%}.filters{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.filters input,.filters select{background:#191a21;border:1px solid #333541;color:#fff;padding:13px;border-radius:10px;flex:1;min-width:150px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}.card{background:linear-gradient(145deg,#1b1c23,#101116);border:1px solid #292a33;border-radius:18px;overflow:hidden}.visual{height:150px;background:linear-gradient(135deg,#252d35,#111),radial-gradient(circle,#ff7a00,transparent);display:grid;place-items:center;font-size:65px}.body{padding:20px}.badge{color:#ffae53;font-size:11px;letter-spacing:2px}.body h3{margin:8px 0}.body p{color:#b2b3bc;line-height:1.5}.meta{color:#888;font-size:12px;border-top:1px solid #30313a;padding-top:12px}.download{display:block;text-align:center;margin-top:15px;padding:12px;background:#24252d;border-radius:10px;color:#fff;text-decoration:none;font-weight:700}.download.disabled{opacity:.65}.notice{color:#ffc27a;font-size:13px;margin-top:10px}.sectiontitle{font-size:30px;margin:0}.small{color:#9697a1;font-size:13px}footer{text-align:center;padding:35px;color:#888;border-top:1px solid #262730;margin-top:40px}
+</style>
+</head>
+<body>
+<header><div class="logo">🚌 INDIA <span>BUS MOD HUB</span></div><nav><a href="#mods">Browse</a><a href="#submit">Share a Mod</a></nav></header>
+<section class="hero"><div class="tag">INDIAN SIMULATOR / COMMUNITY GARAGE</div><h1>FIND THE MOD.<br>OWN THE ROUTE.</h1><p>A community-style directory for Indian bus simulator mods, liveries, horns and sounds. Search, explore and use verified creator download links.</p><a class="btn" href="#mods">Explore Mods →</a><a class="btn secondary" href="#submit">Share a build</a></section>
+<section class="wrap" id="mods"><div class="tag">MOD DIRECTORY / 01</div><h2 class="sectiontitle">Fresh from the garage</h2><p class="small">Demo cards are clearly marked. No fake downloads.</p>
+<div class="filters"><input id="search" placeholder="Search mods, KSRTC, horns…"><select id="category"><option value="all">All categories</option><option>Bus Mods</option><option>Livery</option><option>Horn & Sound</option><option>KSRTC</option><option>Kerala Private</option></select></div><div class="grid" id="grid"></div></section>
+<section class="wrap" id="submit"><div class="card"><div class="body"><div class="tag">COMMUNITY / 02</div><h2>Share a mod</h2><p>Send your mod title, category and creator-hosted download URL to the site owner. Only share files you own or are allowed to redistribute.</p><p class="small">This static demo has no backend submission storage. Add approved links directly in the site data before publishing.</p></div></div></section>
+<footer>INDIA BUS MOD HUB · Community directory · Respect mod creators' permissions</footer>
+<script>
+const mods=[
+{title:"Kerala Private Coach (Demo)",category:"Kerala Private",desc:"Sample listing for a Kerala-style private bus mod.",size:"—",url:""},
+{title:"KSRTC Coach (Demo)",category:"KSRTC",desc:"Sample listing. Add an official creator download URL to enable download.",size:"—",url:""},
+{title:"Tourist Coach Livery (Demo)",category:"Livery",desc:"Demo livery card; replace with a real permitted file link.",size:"—",url:""},
+{title:"Kerala Horn Pack (Demo)",category:"Horn & Sound",desc:"Demo sound listing; no file is attached.",size:"—",url:""}
+];
+const grid=document.querySelector('#grid'),search=document.querySelector('#search'),category=document.querySelector('#category');
+function render(){let q=search.value.toLowerCase(),c=category.value;grid.innerHTML='';mods.filter(m=>(m.title+' '+m.category+' '+m.desc).toLowerCase().includes(q)&&(c==='all'||m.category===c)).forEach(m=>{let card=document.createElement('article');card.className='card';let v=document.createElement('div');v.className='visual';v.textContent=m.category==='Horn & Sound'?'🔊':'🚌';let b=document.createElement('div');b.className='body';b.innerHTML='<div class="badge"></div><h3></h3><p></p><div class="meta"></div>';b.querySelector('.badge').textContent=m.category;b.querySelector('h3').textContent=m.title;b.querySelector('p').textContent=m.desc;b.querySelector('.meta').textContent='COMMUNITY LISTING · '+m.size;let a=document.createElement('a');a.className='download'+(m.url?'':' disabled');a.textContent=m.url?'Download file':'Download link not added';if(m.url){a.href=m.url;a.target='_blank';a.rel='noopener'}else{a.href='#';a.addEventListener('click',e=>{e.preventDefault();alert('No real file URL is configured for this demo listing.');})}b.appendChild(a);card.append(v,b);grid.appendChild(card)});}
+search.addEventListener('input',render);category.addEventListener('change',render);render();
+</script></body></html>
